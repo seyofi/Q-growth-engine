@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Q | Growth Engine</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@200;300;400;600&family=Montserrat:wght@200;300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{--purple:#7a14d9;--purple-d:#3d0a7a;--violet:#b36bff;--black:#050507;--paper:#e6e4e1;--white:#fff;--ink:#1b1b22;--muted:#55555f;--dark2:#0b0c10;
+--f:'Montserrat','Segoe UI',Tahoma,sans-serif;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#17171c;--white:#0e0e12;--ink:#ecebf2;--muted:#a9a8b6}}
+:root[data-theme="dark"]{--paper:#17171c;--white:#0e0e12;--ink:#ecebf2;--muted:#a9a8b6}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:70px;height:100%}
+body{margin:0;font-family:var(--f);font-weight:300;line-height:1.75;background:var(--black);color:#fff;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--violet);outline-offset:3px}
+.logo{display:inline-flex;align-items:center;gap:.55rem;text-decoration:none;font-size:1.05rem;letter-spacing:.01em}
+.logo svg{width:1.7em;height:1.7em}
+.logo b{font-weight:600}
+nav{position:fixed;inset:0 0 auto 0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:calc(.9rem + env(safe-area-inset-top,0px)) clamp(1.2rem,4vw,3.5rem) .9rem;background:linear-gradient(#050507cc,#05050700);color:#fff}
+nav ul{display:flex;gap:clamp(1rem,2.6vw,2.4rem);list-style:none;margin:0;padding:0;align-items:center;font-size:.72rem;letter-spacing:.14em}
+nav a{text-decoration:none}
+nav .pill{background:var(--purple);padding:.45rem 1.2rem;border-radius:99px}
+@media(max-width:720px){nav li:not(:last-child){display:none}}
+section{position:relative;padding:clamp(4rem,9vw,8rem) clamp(1.4rem,6vw,6rem)}
+.wrap{max-width:1180px;margin:0 auto}
+h1,h2{font-weight:200;line-height:1.12;margin:0 0 1.6rem;letter-spacing:-.01em}
+h2{font-size:clamp(2.1rem,4.6vw,3.6rem)}
+h2 em{display:block;font-style:normal;font-weight:400;color:var(--violet)}
+p{max-width:62ch;margin:0 0 1.2rem}
+/* hero */
+.hero{min-height:100vh;display:grid;place-items:center;text-align:center;background:radial-gradient(60% 50% at 50% 45%,#2a0a5e55,transparent 70%),var(--black)}
+.hero svg{width:clamp(130px,18vw,210px);margin:0 auto 1.6rem;filter:drop-shadow(0 0 60px #7a14d9aa);animation:rise 1.4s ease-out both}
+.hero h1{font-size:clamp(2rem,4.5vw,3.2rem);font-weight:300;animation:rise 1.4s .2s ease-out both}
+.hero h1 b{font-weight:600}
+.hero small{display:block;font-size:.8rem;letter-spacing:.2em;color:#9a98a8;animation:rise 1.4s .4s ease-out both}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto}}
+/* about */
+.about{background:var(--paper);color:var(--ink)}
+.about .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,6vw,6rem);align-items:center}
+.about img{border-radius:48% 0 0 48%/50% 0 0 50%;aspect-ratio:1/1;object-fit:cover;width:100%}
+h2.p{color:var(--purple)}
+.about h2,.vm h2{color:var(--purple)}
+.vm{background:var(--white);color:var(--ink);padding-top:0;padding-bottom:0}
+.vm .wrap{display:grid;grid-template-columns:1.1fr .9fr;max-width:none;margin:0}
+.vm .t{padding:clamp(4rem,8vw,7rem) clamp(1.4rem,6vw,6rem)}
+.vm h2{font-size:clamp(1.7rem,3vw,2.4rem);font-weight:400;margin-bottom:.6rem}
+.vm img{width:100%;height:100%;object-fit:cover;min-height:340px}
+/* services intro */
+.svc{background:#f3f2f0;color:#1b1b22;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:2rem;min-height:70vh;overflow:hidden}
+.svc h2{font-size:clamp(2.6rem,6vw,5rem)}
+.svc img{width:100%;border-radius:24px}
+/* service blocks */
+.blk{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,5rem);align-items:center}
+.blk.rev .m{order:2}
+.blk h2{font-size:clamp(2.2rem,4.4vw,3.4rem)}
+.blk ul{padding:0;margin:0 0 1.4rem;list-style:none}
+.blk li{padding:.35rem 0 .35rem 1.3rem;position:relative}
+.blk li::before{content:"";position:absolute;left:0;top:1.05rem;width:.5rem;height:.5rem;border-radius:50%;background:var(--purple)}
+.creative{background:var(--white);color:var(--ink)}
+.creative img{width:100%;max-height:560px;object-fit:contain}
+.creative h2{color:var(--ink)}
+.creative em{color:var(--purple)}
+.web{background:linear-gradient(100deg,#6a0dd1 0%,#2a0a5e 38%,#06030f 75%);overflow:hidden}
+.web::after{content:"";position:absolute;right:-8%;bottom:-18%;width:min(60vw,640px);aspect-ratio:1;border-radius:50%;background:repeating-radial-gradient(circle,transparent 0 14px,#c27bff55 14px 15px);mask:radial-gradient(circle,#000 30%,transparent 70%);-webkit-mask:radial-gradient(circle,#000 30%,transparent 70%);pointer-events:none}
+.web .wrap{position:relative;z-index:1;max-width:760px;margin:0}
+.web h2 em{color:#fff;font-weight:300}
+.mobile{background:var(--dark2)}
+.digital{background:#08090b}
+.mobile img,.digital img{width:100%;border-radius:20px;max-height:600px;object-fit:cover}
+.mobile h2 em,.digital h2 em{color:var(--violet)}
+.mobile p,.digital p,.web p{color:#d8d6e2}
+/* contact */
+.contact{background:var(--black);text-align:center;padding-top:8rem;padding-bottom:6rem}
+.contact svg{width:68px;margin:0 auto 1.4rem}
+.contact h2{font-size:clamp(1.8rem,4vw,3rem);font-weight:600}
+.contact p{margin:0 auto .6rem;color:#b8b6c6}
+.contact a.btn{display:inline-block;margin:1.6rem 0;background:var(--purple);padding:.8rem 2.2rem;border-radius:99px;text-decoration:none;font-size:.85rem;letter-spacing:.08em}
+footer{background:var(--black);text-align:center;font-size:.72rem;color:#8c8a9a;padding:1.4rem 1rem calc(1.4rem + env(safe-area-inset-bottom,0px))}
+@media(max-width:820px){.about .wrap,.vm .wrap,.svc,.blk{grid-template-columns:1fr}.blk.rev .m{order:0}.about img{border-radius:24px;aspect-ratio:4/3}.vm img{min-height:260px}}
+
+.contact a.btn{margin:1.6rem .4rem}.contact a.btn.ghost{background:transparent;box-shadow:inset 0 0 0 1px #ffffff55}
+dialog.su{border:0;padding:0;max-width:min(560px,calc(100vw - 2rem));width:100%;max-height:calc(100vh - 2rem);overflow:auto;background:#0e0e14;color:#fff;border-radius:22px;box-shadow:0 40px 120px -20px #7a14d9aa,0 0 0 1px #ffffff1a;font-family:var(--f)}
+dialog.su::backdrop{background:#050507b3;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+dialog.su[open]{animation:pop .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes pop{from{opacity:0;transform:translateY(24px) scale(.97)}}
+.su .hd{padding:1.9rem 1.8rem 1.1rem;background:radial-gradient(120% 140% at 0 0,#6a0dd1,#0e0e14 72%)}
+.su h3{margin:0 0 .3rem;font-weight:300;font-size:1.7rem}.su h3 b{font-weight:600}
+.su .hd p,.su .ok p{margin:0;font-size:.85rem;color:#d4cfe6;max-width:none}
+.su form{padding:1.2rem 1.8rem 1.8rem;display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
+.su label{display:grid;gap:.35rem;font-size:.7rem;letter-spacing:.09em;color:#b8b6c6}
+.su .full{grid-column:1/-1}
+.su input,.su select,.su textarea{font:inherit;font-size:.92rem;color:#fff;background:#ffffff0d;border:1px solid #ffffff22;border-radius:10px;padding:.7rem .85rem;width:100%;transition:border-color .25s,box-shadow .25s}
+.su select option{color:#111}
+.su input:focus,.su select:focus,.su textarea:focus{outline:0;border-color:var(--violet);box-shadow:0 0 0 3px #7a14d966}
+.su textarea{resize:vertical;min-height:84px}
+.su .go,.su .wa{grid-column:1/-1;display:inline-block;text-align:center;text-decoration:none;border:0;cursor:pointer;font:inherit;font-size:.85rem;letter-spacing:.08em;background:var(--purple);color:#fff;padding:.9rem 1.6rem;border-radius:99px;transition:transform .3s,box-shadow .3s}
+.su .go:hover,.su .wa:hover{transform:translateY(-2px);box-shadow:0 10px 30px #7a14d988}
+.su .x{position:absolute;top:.8rem;right:1rem;z-index:2;background:none;border:0;color:#fff;font-size:1.7rem;cursor:pointer;line-height:1}
+.su .ok{display:none;padding:2.8rem 1.8rem;text-align:center}.su .ok h3{margin-bottom:.8rem}.su .ok .wa{margin-top:1.4rem}
+.su.done form,.su.done .hd{display:none}.su.done .ok{display:block}
+@media(max-width:520px){.su form{grid-template-columns:1fr}}
+/* motion + polish */
+.bar{position:fixed;top:0;left:0;right:0;height:3px;z-index:30;background:linear-gradient(90deg,var(--purple),var(--violet));transform-origin:0 50%;transform:scaleX(0)}
+nav{transition:background .4s,backdrop-filter .4s,padding .4s}
+nav.scrolled{background:#050507d9;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 1px 0 #ffffff14}
+nav ul a{position:relative;padding:.3rem 0}
+nav ul a:not(.pill)::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:1px;background:var(--violet);transform:scaleX(0);transform-origin:0 50%;transition:transform .35s}
+nav ul a:not(.pill):hover::after{transform:scaleX(1)}
+nav .pill,.btn{transition:transform .3s,box-shadow .3s}
+nav .pill:hover,.btn:hover{transform:translateY(-2px);box-shadow:0 8px 28px #7a14d980}
+.halo{position:relative;display:grid;place-items:center;width:clamp(260px,40vw,460px);aspect-ratio:1;margin:0 auto 1rem;animation:float 7s ease-in-out infinite}
+.halo svg{margin:0}
+.ring{position:absolute;inset:14%;border-radius:50%;border:1px solid #b36bff66;animation:ping 5.4s ease-out infinite}
+.ring.r2{animation-delay:1.8s}.ring.r3{animation-delay:3.6s}
+@keyframes ping{from{transform:scale(.55);opacity:.9}to{transform:scale(1.25);opacity:0}}
+@keyframes float{50%{transform:translateY(-14px)}}
+.hero::after{content:"";position:absolute;left:50%;bottom:2rem;width:1px;height:56px;background:linear-gradient(#b36bff,transparent);transform-origin:50% 0;animation:cue 2.2s ease-in-out infinite}
+@keyframes cue{0%{transform:scaleY(0)}60%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1);opacity:0}}
+.marq{overflow:hidden;background:var(--purple);color:#fff;padding:1rem 0;white-space:nowrap;font-size:.8rem;letter-spacing:.18em}
+.marq div{display:inline-flex;gap:2.4rem;animation:slide 32s linear infinite;padding-right:2.4rem}
+.marq span{display:inline-flex;align-items:center;gap:2.4rem}
+.marq svg{width:1.4em;height:1.4em}
+@keyframes slide{to{transform:translateX(-50%)}}
+.rv{opacity:0;transform:translateY(34px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0)*100ms)}
+.rv.in{opacity:1;transform:none}
+img.rv{opacity:0;transform:scale(1.07);transition:opacity 1.1s ease,transform 1.8s cubic-bezier(.2,.7,.2,1)}
+img.rv.in{opacity:1;transform:none}
+.about img,.vm img,.svc img,.blk img{translate:0 var(--py,0)}
+.about,.vm,.svc{overflow:hidden}
+.web::after{animation:spin 40s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.blk li{transition:transform .3s,color .3s}.blk li:hover{transform:translateX(6px)}
+.creative li:hover{color:var(--purple)}.web li:hover,.mobile li:hover{color:var(--violet)}
+@media(prefers-reduced-motion:reduce){.rv,img.rv{opacity:1;transform:none;clip-path:none;transition:none}}
+
+.imgw{position:relative;overflow:hidden}
+.imgw img{display:block;width:100%;border-radius:0;animation:kb 16s ease-in-out infinite alternate}
+.imgw::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 38%,#ffffff40 50%,transparent 62%);transform:translateX(-130%);animation:sheen 7s 1.5s ease-in-out infinite;pointer-events:none}
+.imgw{box-shadow:0 30px 80px -30px #7a14d966}
+.imgw:not(.in) img{clip-path:inset(0 100% 0 0)}
+.imgw img{clip-path:inset(0);transition:clip-path 1.5s cubic-bezier(.7,0,.2,1)}
+.imgw:hover img{animation-duration:6s}
+@keyframes kb{from{scale:1.12}to{scale:1.22}}
+@keyframes sheen{0%{transform:translateX(-130%)}35%,100%{transform:translateX(130%)}}
+.about .imgw{border-radius:48% 0 0 48%/50% 0 0 50%;aspect-ratio:1/1}
+.about .imgw img{height:100%;aspect-ratio:auto;object-fit:cover}
+.svc .imgw{border-radius:24px}
+.mobile .imgw,.digital .imgw{border-radius:20px}
+.vm .imgw{min-height:340px}
+.vm .imgw img{position:absolute;inset:0;height:100%;min-height:0}
+@media(max-width:820px){.about .imgw{border-radius:24px;aspect-ratio:4/3}.vm .imgw{min-height:260px}}
+@media(prefers-reduced-motion:reduce){.imgw img{clip-path:none!important;transition:none}}
+
+
+
+.orb{position:relative;display:grid;place-items:center;width:min(420px,86vw);aspect-ratio:1;margin:0 auto}
+.orb .s{position:relative;z-index:2;width:30%;aspect-ratio:1;filter:drop-shadow(0 12px 22px #7a14d966);animation:breathe 5s ease-in-out infinite}
+.orb .glow{position:absolute;width:56%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#9a3cff55,transparent 68%);animation:glow 5s ease-in-out infinite}
+.orb .o{position:absolute;border-radius:50%;border:1px solid #7a14d933;animation:orbit linear infinite}
+.orb .o1{inset:24%;animation-duration:12s}
+.orb .o2{inset:11%;animation-duration:20s;animation-direction:reverse;border-color:#7a14d926}
+.orb .o3{inset:0;animation-duration:32s;border-color:#7a14d91a}
+.orb .o b{position:absolute;top:-4px;left:50%;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:var(--purple);box-shadow:0 0 14px 3px #b36bffaa}
+.orb .o2 b{width:6px;height:6px;top:-3px;margin-left:-3px;background:var(--violet)}
+.orb .o3 b{width:5px;height:5px;top:-2.5px;margin-left:-2.5px;background:var(--violet)}
+@keyframes orbit{to{transform:rotate(360deg)}}
+@keyframes breathe{50%{transform:scale(1.07)}}
+@keyframes glow{50%{transform:scale(1.3);opacity:.55}}
+.lang{font:inherit;font-size:.72rem;letter-spacing:.1em;background:none;border:1px solid #ffffff55;color:#fff;border-radius:99px;padding:.35rem .9rem;cursor:pointer;transition:background .3s,border-color .3s}.lang:hover{background:#ffffff1f;border-color:var(--violet)}
+@media(max-width:720px){nav li.lw{display:block}}
+[dir=rtl]{--f:'Cairo','Montserrat','Segoe UI',Tahoma,sans-serif}
+[dir=rtl] *{letter-spacing:0!important}
+[dir=rtl] body{line-height:1.95}
+[dir=rtl] .blk li{padding:.35rem 1.3rem .35rem 0}
+[dir=rtl] .blk li::before{left:auto;right:0}
+[dir=rtl] .blk li:hover{transform:translateX(-6px)}
+[dir=rtl] .about .imgw{border-radius:0 48% 48% 0/0 50% 50% 0}
+[dir=rtl] .su .x{right:auto;left:1rem}
+[dir=rtl] .web .wrap{margin:0 0 0 auto}
+[dir=rtl] .web{background:linear-gradient(260deg,#6a0dd1 0%,#2a0a5e 38%,#06030f 75%)}
+[dir=rtl] .web::after{right:auto;left:-8%}
+.contact a[href^=tel]{direction:ltr;unicode-bidi:isolate;display:inline-block}
+@media(max-width:820px){[dir=rtl] .about .imgw{border-radius:24px}}
+
+.fx{position:relative;width:100%;max-width:520px;aspect-ratio:1;margin:0 auto;opacity:0;scale:.95;transition:opacity 1s,scale 1s}
+.fx.in{opacity:1;scale:1}.fx:not(.in) *{animation-play-state:paused}
+.fx svg{display:block;width:100%;height:100%;overflow:visible}
+.fx4{aspect-ratio:5/4}
+.fc{position:absolute;display:flex;align-items:center;gap:.5rem;padding:.55rem .95rem;border-radius:14px;background:#ffffff14;border:1px solid #ffffff2e;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font-size:.7rem;letter-spacing:.08em;font-style:normal;color:#fff;animation:float 5s ease-in-out infinite}
+.fc b{width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,#b36bff,#5b1bd1)}.fc s{width:46px;height:6px;border-radius:4px;background:#ffffff55}
+.fx3 .c1{left:0;top:16%}.fx3 .c2{right:0;top:40%;animation-delay:1s}.fx3 .c3{left:2%;bottom:14%;animation-delay:2s}.fx3 .c4{right:6%;top:8%;animation-delay:.6s}
+.fx4 .c1{left:2%;top:6%}.fx4 .c2{right:4%;top:0;animation-delay:.8s}.fx4 .c3{left:10%;bottom:2%;animation-delay:1.6s}.fx4 .c4{right:2%;bottom:18%;animation-delay:2.2s}.fx4 .c5{left:42%;top:-4%;animation-delay:1.2s;background:#7a14d9aa}
+.fx1{color:var(--ink)}.fx1 text{font-family:var(--f)}.fx1 .cardr{fill:var(--paper);stroke:currentColor;stroke-opacity:.18}
+.fx1 .rot{transform-origin:200px 200px;animation:spin 26s linear infinite}
+.fx1 .bz{stroke-dasharray:1;animation:draw 6s ease-in-out infinite}
+.fx1 .pt rect,.fx1 .pt circle{transform-box:fill-box;transform-origin:center;animation:pulseb 2.4s ease-in-out infinite}
+.fx1 .sw,.fx1 .cardg{animation:float 5s ease-in-out infinite}
+@keyframes draw{0%{stroke-dashoffset:1;opacity:1}55%,90%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+@keyframes pulseb{50%{transform:scale(1.35)}}
+.fx2 .bw{position:absolute;inset:6% 4% 16% 4%;background:#0b0818e6;border:1px solid #ffffff22;border-radius:14px;box-shadow:0 30px 80px -20px #7a14d9bb;overflow:hidden;color:#fff}
+.bar{display:flex;gap:6px;align-items:center;padding:.6rem .8rem;background:#ffffff10}.bar i{width:9px;height:9px;border-radius:50%;background:#ff5f57}.bar i:nth-child(2){background:#febc2e}.bar i:nth-child(3){background:#28c840}
+.bar span{margin-left:.6rem;font-size:.62rem;color:#b8b6c6;background:#ffffff12;padding:.15rem .8rem;border-radius:99px;flex:1}
+.pg{padding:.9rem;display:grid;gap:.8rem}.nv{display:flex;gap:.5rem;align-items:center}.nv b{width:22px;height:22px;border-radius:50%;background:var(--purple)}.nv u{height:6px;width:34px;border-radius:4px;background:#ffffff30}.nv u:nth-child(2){margin-left:auto}
+.hr{display:grid;grid-template-columns:1.2fr 1fr;gap:.8rem}.tx s{display:block;height:10px;border-radius:5px;background:#fff;margin-bottom:.5rem;transform-origin:0 50%;animation:build 6s ease-out infinite}
+.tx s:nth-child(2){width:80%;animation-delay:.3s}.tx s:nth-child(3){width:55%;animation-delay:.6s}.tx em{display:block;width:70px;height:22px;border-radius:99px;background:var(--purple);margin-top:.9rem;animation:pulseb 2s ease-in-out infinite}
+.im{border-radius:10px;min-height:92px;background:linear-gradient(135deg,#b36bff,#3d0a7a);position:relative;overflow:hidden;animation:rise2 6s ease-out infinite}
+.im::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 40%,#ffffff40 50%,transparent 60%);animation:sheen 3s ease-in-out infinite}
+.cd{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem}.cd div{height:62px;border-radius:10px;background:#ffffff12;border:1px solid #ffffff1a;animation:rise2 6s ease-out infinite}.cd div:nth-child(2){animation-delay:.25s}.cd div:nth-child(3){animation-delay:.5s}
+@keyframes build{0%{transform:scaleX(0);opacity:1}20%,92%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1);opacity:0}}
+@keyframes rise2{0%{transform:translateY(20px);opacity:0}18%,92%{transform:none;opacity:1}100%{opacity:0}}
+.fx2 .cur{position:absolute;width:22px;height:22px;left:34%;top:42%;z-index:3;filter:drop-shadow(0 2px 4px #0009);animation:cur 6s ease-in-out infinite}
+@keyframes cur{0%,100%{transform:translate(-40px,60px)}35%{transform:translate(70px,-20px)}60%{transform:translate(150px,50px) scale(.85)}66%{transform:translate(150px,50px)}}
+.code{position:absolute;left:-2%;bottom:0;width:56%;padding:.8rem .9rem;border-radius:12px;background:#120a26f5;border:1px solid #b36bff55;box-shadow:0 20px 50px -15px #000}
+.code p{margin:.4rem 0;height:6px}.code i{display:block;height:6px;border-radius:3px;background:linear-gradient(90deg,#b36bff,#7a14d9);width:var(--w);animation:type 6s steps(14) infinite}
+.code p:nth-child(2) i{animation-delay:.4s}.code p:nth-child(3) i{animation-delay:.8s}.code p:nth-child(4) i{animation-delay:1.2s}
+@keyframes type{0%{width:0;opacity:1}30%,92%{width:var(--w);opacity:1}100%{width:var(--w);opacity:0}}
+.ph{position:absolute;right:0;bottom:0;width:25%;aspect-ratio:9/17;border-radius:16px;border:2px solid #ffffff55;background:#0b0818;padding:7px;display:grid;gap:6px;align-content:start;animation:float 6s ease-in-out infinite}
+.ph div{border-radius:6px;height:22px;background:#ffffff1c}.ph div:first-child{height:44%;background:linear-gradient(135deg,#b36bff,#3d0a7a)}
+.fx3{perspective:900px}
+.pn{position:absolute;left:50%;top:50%;width:42%;aspect-ratio:9/18.5;border-radius:28px;background:#07060d;border:3px solid #3a3454;box-shadow:0 30px 90px -10px #7a14d9cc;animation:pt 8s ease-in-out infinite}
+@keyframes pt{0%,100%{transform:translate(-50%,-50%) rotateY(-16deg) rotateX(6deg)}50%{transform:translate(-50%,-53%) rotateY(14deg) rotateX(-4deg)}}
+.sc{padding:12% 9%;display:grid;gap:.55rem;justify-items:center}.top{display:flex;gap:.4rem;width:100%;align-items:center}.top span:first-child{width:18px;height:18px;border-radius:50%;background:var(--violet)}.top span:last-child{height:5px;flex:1;border-radius:3px;background:#ffffff40}
+.rg{width:46%!important;height:auto!important}.rg .arc{stroke-dasharray:188.5;animation:ring 5s ease-in-out infinite}
+@keyframes ring{0%{stroke-dashoffset:188.5}60%,100%{stroke-dashoffset:50}}
+.ln{width:100%!important;height:auto!important}.ln path{stroke-dasharray:1;animation:draw 5s ease-in-out infinite}
+.li{display:flex;gap:.5rem;align-items:center;width:100%;padding:.4rem;border-radius:8px;background:#ffffff10;animation:sli 5s ease-out infinite}.li:nth-child(6){animation-delay:.3s}.li:nth-child(7){animation-delay:.6s}
+.li b{width:16px;height:16px;border-radius:5px;background:linear-gradient(135deg,#b36bff,#5b1bd1)}.li i{height:5px;flex:1;border-radius:3px;background:#ffffff40}
+@keyframes sli{0%{transform:translateX(30px);opacity:0}18%,88%{transform:none;opacity:1}100%{opacity:0}}
+.fx4 .br{transform-box:fill-box;transform-origin:50% 100%;animation:grow 5s ease-out infinite}
+@keyframes grow{0%{transform:scaleY(0)}30%,90%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:.2}}
+.fx4 .ln4{stroke-dasharray:1;animation:draw 5s linear infinite}
+.fx4 .pu{transform-box:fill-box;transform-origin:center;animation:ping 2.2s ease-out infinite}
+.fx-web{position:absolute;right:4vw;top:50%;translate:0 -50%;width:min(36vw,500px)}
+[dir=rtl] .fx-web{right:auto;left:4vw}
+.web::after{display:none}.web .wrap{max-width:min(760px,50%)}
+@media(max-width:980px){.web .wrap{max-width:none}.fx-web,[dir=rtl] .fx-web{position:relative;left:auto;right:auto;top:auto;translate:none;width:100%;max-width:480px;margin:2.5rem auto 0}}
+@media(prefers-reduced-motion:reduce){.fx{opacity:1;scale:1;transition:none}}
+
+.fx5{color:var(--ink)}.fx5 .r1{transform-origin:200px 200px;animation:spin 40s linear infinite}.fx5 .r2{transform-origin:200px 200px;animation:spin 28s linear infinite reverse}
+.fx5 .nd{animation:bob 4s ease-in-out infinite}.fx5 .nd>circle{fill:var(--paper);stroke:#7a14d9;stroke-width:1.5}
+.fx5 .pc{transform-box:fill-box;transform-origin:center;animation:ping 3s ease-out infinite}
+.fx5 .fc{color:var(--ink);background:var(--white);border-color:#7a14d940;box-shadow:0 10px 30px -12px #7a14d988}
+.fx5 .c1{left:0;top:6%}.fx5 .c2{right:0;bottom:10%;animation-delay:1s}.fx5 .c3{left:0;bottom:24%;animation-delay:2s}
+@keyframes bob{50%{transform:translateY(-6px)}}
+.fx.fxv{max-width:none;aspect-ratio:auto;height:100%;min-height:340px;margin:0;scale:1;overflow:hidden;display:grid;place-items:center;background:radial-gradient(70% 70% at 50% 50%,#3d0a7a,#07050f 72%)}
+.tn{position:absolute;inset:0;display:grid;place-items:center}
+.tn i{position:absolute;width:62%;aspect-ratio:1;border:1.5px solid #c58bffaa;border-radius:7%;box-shadow:inset 0 0 30px #7a14d966;animation:zoom 7s linear infinite}
+.tn i:nth-child(2){animation-delay:-1.17s}.tn i:nth-child(3){animation-delay:-2.33s}.tn i:nth-child(4){animation-delay:-3.5s}.tn i:nth-child(5){animation-delay:-4.67s}.tn i:nth-child(6){animation-delay:-5.83s}
+@keyframes zoom{0%{transform:scale(.06) rotate(0);opacity:0}15%{opacity:1}100%{transform:scale(2.6) rotate(12deg);opacity:0}}
+.hz{position:absolute;left:0;right:0;top:50%;height:1px;background:linear-gradient(90deg,transparent,#c58bff,transparent);animation:hzp 4s ease-in-out infinite}
+@keyframes hzp{50%{opacity:.15}}
+.pt2{position:absolute;inset:0}.pt2 b{position:absolute;left:var(--x);bottom:10%;width:4px;height:4px;border-radius:50%;background:#fff;box-shadow:0 0 10px #b36bff;animation:dust 6s linear infinite;animation-delay:var(--d)}
+@keyframes dust{0%{transform:translateY(0);opacity:0}20%{opacity:1}100%{transform:translateY(-260px);opacity:0}}
+.qv{position:relative;z-index:2;width:24%!important;height:auto!important;min-width:90px;filter:drop-shadow(0 0 40px #b36bff);animation:float 6s ease-in-out infinite}
+@media(max-width:820px){.fx.fxv{min-height:300px}}
+
+.fx1 .cg{fill:none;stroke:#7a14d9;stroke-opacity:.6;stroke-dasharray:1;animation:draw 7s ease-in-out infinite}
+.fx1 .lg{transform-box:fill-box;transform-origin:center;animation:logo 7s ease-in-out infinite}
+@keyframes logo{0%,30%{transform:scale(.4);opacity:0}50%,90%{transform:scale(1);opacity:1}100%{transform:scale(1);opacity:0}}
+.fx1 .rs{transform-origin:200px 200px;animation:rsz 7s ease-in-out infinite}
+@keyframes rsz{0%,45%{transform:scale(1)}70%{transform:scale(1.14)}90%,100%{transform:scale(1)}}
+.fx1 .act{animation:tool 8s ease-in-out infinite}
+@keyframes tool{0%,20%{transform:translateY(0)}28%,45%{transform:translateY(36px)}53%,70%{transform:translateY(72px)}78%,95%{transform:translateY(108px)}100%{transform:translateY(0)}}
+.fx1 .sp{transform-box:fill-box;transform-origin:center;animation:pop 6s ease-out infinite}
+@keyframes pop{0%{transform:scale(0);opacity:1}12%{transform:scale(1.25)}20%,90%{transform:scale(1);opacity:1}100%{transform:scale(1);opacity:0}}
+.fx1 .aa{animation:wt 4s steps(1) infinite}
+@keyframes wt{0%{font-weight:200}25%{font-weight:300}50%{font-weight:400}75%{font-weight:600}}
+.fx1 .lb{transform-box:fill-box;animation:sli 6s ease-out infinite}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<radialGradient id="g" cx="35%" cy="28%" r="80%"><stop offset="0" stop-color="#c06bff"/><stop offset=".45" stop-color="#6a0dd1"/><stop offset="1" stop-color="#14052e"/></radialGradient>
+<symbol id="q" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="url(#g)"/><circle cx="48" cy="46" r="22" fill="none" stroke="#f1eff5" stroke-width="2.2"/><path d="M54 57l17 19" stroke="#f1eff5" stroke-width="2.2" stroke-linecap="round"/></symbol>
+</defs></svg>
+
+<nav>
+<a class="logo" href="#home" aria-label="Q Growth Engine"><svg><use href="#q"/></svg><span><b>Growth</b> Engine ...</span></a>
+<ul><li><a href="#home">HOME</a></li><li><a href="#about">ABOUT US</a></li><li><a href="#services">SERVICES</a></li><li><a href="#contact">CONTACT</a></li><li class="lw"><button class="lang" type="button" aria-label="Switch language / تغيير اللغة">العربية</button></li><li><a class="pill" href="#signup" data-su>SIGN UP</a></li></ul>
+</nav>
+
+<header class="hero" id="home">
+<div>
+<div class="halo"><i class="ring"></i><i class="ring r2"></i><i class="ring r3"></i><svg viewBox="0 0 100 100" role="img" aria-label="Q"><use href="#q"/></svg></div>
+<h1><b>Growth</b> Engine ...</h1>
+
+</div>
+</header>
+
+<section class="about" id="about">
+<div class="wrap">
+<div class="fx fx5"><svg viewBox="0 0 400 400" role="img" aria-label="Technology and marketing network animation"><defs><radialGradient id="gh"><stop offset="0" stop-color="#b36bff" stop-opacity=".4"/><stop offset="1" stop-color="#b36bff" stop-opacity="0"/></radialGradient></defs><circle cx="200" cy="200" r="170" fill="url(#gh)"/><g class="r1"><circle cx="200" cy="200" r="135" fill="none" stroke="currentColor" stroke-opacity=".28" stroke-dasharray="3 8"/></g><g class="r2"><circle cx="200" cy="200" r="88" fill="none" stroke="#7a14d9" stroke-opacity=".5"/></g><path d="M200 200L200 58" stroke="currentColor" stroke-opacity=".22" stroke-dasharray="4 6" fill="none"/><path d="M200 200L338 160" stroke="currentColor" stroke-opacity=".22" stroke-dasharray="4 6" fill="none"/><path d="M200 200L285 338" stroke="currentColor" stroke-opacity=".22" stroke-dasharray="4 6" fill="none"/><path d="M200 200L95 322" stroke="currentColor" stroke-opacity=".22" stroke-dasharray="4 6" fill="none"/><path d="M200 200L62 150" stroke="currentColor" stroke-opacity=".22" stroke-dasharray="4 6" fill="none"/><circle r="3.5" fill="#7a14d9"><animateMotion path="M200 200L200 58" dur="2.4s" begin="0.0s" repeatCount="indefinite"/></circle><circle r="3.5" fill="#7a14d9"><animateMotion path="M200 200L338 160" dur="2.8s" begin="0.5s" repeatCount="indefinite"/></circle><circle r="3.5" fill="#7a14d9"><animateMotion path="M200 200L285 338" dur="3.2s" begin="1.0s" repeatCount="indefinite"/></circle><circle r="3.5" fill="#7a14d9"><animateMotion path="M200 200L95 322" dur="3.6s" begin="1.5s" repeatCount="indefinite"/></circle><circle r="3.5" fill="#7a14d9"><animateMotion path="M200 200L62 150" dur="4.0s" begin="2.0s" repeatCount="indefinite"/></circle><circle class="pc" cx="200" cy="200" r="42" fill="none" stroke="#b36bff" stroke-width="2"/><g class="nd" style="animation-delay:0.0s"><circle cx="200" cy="58" r="22"/><g transform="translate(200 58)"><rect x="-9" y="-2" width="4" height="10"/><rect x="-2" y="-8" width="4" height="16"/><rect x="5" y="-5" width="4" height="13"/></g></g><g class="nd" style="animation-delay:0.5s"><circle cx="338" cy="160" r="22"/><g transform="translate(338 160)"><text y="5" text-anchor="middle" font-size="13" font-weight="600" fill="#7a14d9">&lt;/&gt;</text></g></g><g class="nd" style="animation-delay:1.0s"><circle cx="285" cy="338" r="22"/><g transform="translate(285 338)"><g fill="none" stroke="#7a14d9" stroke-width="2"><circle r="9"/><circle r="4.5"/></g><circle r="1.8" fill="#7a14d9"/></g></g><g class="nd" style="animation-delay:1.5s"><circle cx="95" cy="322" r="22"/><g transform="translate(95 322)"><path d="M-10 -7h20v13h-11l-5 5v-5h-4z" fill="none" stroke="#7a14d9" stroke-width="2" stroke-linejoin="round"/></g></g><g class="nd" style="animation-delay:2.0s"><circle cx="62" cy="150" r="22"/><g transform="translate(62 150)"><path d="M0 -11L3 -3L11 0L3 3L0 11L-3 3L-11 0L-3 -3Z" fill="#7a14d9"/></g></g><use href="#q" x="160" y="160" width="80" height="80"/></svg>
+<i class="fc c1">Insight</i><i class="fc c2">Strategy</i><i class="fc c3">Experience</i></div>
+<div>
+<h2 class="p">Who We Are</h2>
+<p>Q is a technology and marketing solutions company empowering businesses to accelerate digital transformation, build strong brand presence, and achieve sustainable growth through innovative, data-driven strategies.</p>
+<p>We believe success is not just about tools — it’s about insight, strategy, and delivering meaningful customer experiences.</p>
+</div>
+</div>
+</section>
+
+<section class="vm">
+<div class="wrap">
+<div class="t">
+<h2>Our Vision</h2>
+<p>To become the leading technology and marketing partner for ambitious businesses, driving professional and sustainable digital transformation across the region.</p>
+<h2 style="margin-top:2.4rem">Our Mission</h2>
+<p>To empower our clients with advanced technology solutions and effective marketing strategies built on innovation and analytics.</p>
+</div>
+<div class="fx fxv"><div class="tn"><i></i><i></i><i></i><i></i><i></i><i></i></div><span class="hz"></span><div class="pt2"><b style="--x:14%;--d:0s"></b><b style="--x:30%;--d:1.2s"></b><b style="--x:46%;--d:2.4s"></b><b style="--x:62%;--d:.6s"></b><b style="--x:78%;--d:1.8s"></b><b style="--x:90%;--d:3s"></b></div><svg class="qv" viewBox="0 0 100 100" role="img" aria-label="Q"><use href="#q"/></svg></div>
+</div>
+</section>
+
+<section class="svc" id="services">
+<h2>Our<em>Services</em></h2>
+<div class="orb" role="img" aria-label="Q logo"><i class="o o3"><b></b></i><i class="o o2"><b></b></i><i class="o o1"><b></b></i><span class="glow"></span><svg class="s" viewBox="0 0 100 100"><use href="#q"/></svg></div>
+</section>
+
+<section class="creative">
+<div class="wrap blk">
+<div class="m"><div class="fx fx1"><svg viewBox="0 0 400 400" role="img" aria-label="Creative design studio animation"><defs><linearGradient id="gb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c58bff"/><stop offset="1" stop-color="#4a0fa8"/></linearGradient><linearGradient id="gb2" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff7ad9"/><stop offset="1" stop-color="#7a14d9"/></linearGradient><pattern id="gd" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="currentColor" stroke-opacity=".08"/></pattern></defs>
+<g class="rot"><path d="M215 90C280 100 305 160 300 215C295 270 235 320 175 305C115 290 80 240 95 180C110 120 150 80 215 90Z" fill="url(#gb2)" opacity=".5" transform="translate(-70 -68) scale(1.35)"><animate attributeName="d" dur="11s" repeatCount="indefinite" values="M215 90C280 100 305 160 300 215C295 270 235 320 175 305C115 290 80 240 95 180C110 120 150 80 215 90Z;M190 85C250 70 325 130 312 200C300 270 240 300 185 312C130 324 78 260 92 195C106 130 130 100 190 85Z;M200 80C265 75 320 125 315 195C310 265 255 315 190 310C125 305 85 255 90 190C95 125 140 85 200 80Z;M215 90C280 100 305 160 300 215C295 270 235 320 175 305C115 290 80 240 95 180C110 120 150 80 215 90Z"/></path></g>
+<path d="M200 80C265 75 320 125 315 195C310 265 255 315 190 310C125 305 85 255 90 190C95 125 140 85 200 80Z" fill="url(#gb)" opacity=".8" transform="translate(-50 -48) scale(1.25)"><animate attributeName="d" dur="9s" repeatCount="indefinite" values="M200 80C265 75 320 125 315 195C310 265 255 315 190 310C125 305 85 255 90 190C95 125 140 85 200 80Z;M215 90C280 100 305 160 300 215C295 270 235 320 175 305C115 290 80 240 95 180C110 120 150 80 215 90Z;M190 85C250 70 325 130 312 200C300 270 240 300 185 312C130 324 78 260 92 195C106 130 130 100 190 85Z;M200 80C265 75 320 125 315 195C310 265 255 315 190 310C125 305 85 255 90 190C95 125 140 85 200 80Z"/></path>
+<rect class="cardr" x="76" y="78" width="244" height="244" rx="18"/><rect x="76" y="78" width="244" height="244" rx="18" fill="url(#gd)"/>
+<g class="cg-w"><circle class="cg" pathLength="1" cx="200" cy="200" r="64"/><circle class="cg" pathLength="1" cx="200" cy="200" r="38"/><path class="cg" pathLength="1" d="M200 98V302M98 200H302M128 128L272 272"/></g>
+<g class="rs"><use class="lg" href="#q" x="150" y="150" width="100" height="100"/><rect x="132" y="132" width="136" height="136" fill="none" stroke="#7a14d9" stroke-width="1.5" stroke-dasharray="4 4"/><g class="pt" fill="var(--white)" stroke="#7a14d9" stroke-width="2"><rect x="128" y="128" width="8" height="8"/><rect x="264" y="128" width="8" height="8"/><rect x="128" y="264" width="8" height="8"/><rect x="264" y="264" width="8" height="8"/></g><path d="M268 268l14 8-6 2-3 6z" fill="#111" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/></g>
+<rect class="cardr" x="20" y="124" width="40" height="164" rx="20"/><circle class="act" cx="40" cy="148" r="16" fill="#7a14d9" opacity=".25"/><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M33 154l9-9 4 4-9 9-5 1z"/><rect x="33" y="177" width="14" height="14" rx="2"/><circle cx="40" cy="220" r="8"/></g><text x="40" y="262" text-anchor="middle" font-size="16" fill="currentColor">T</text>
+<g class="cardg"><rect class="cardr" x="100" y="26" width="86" height="56" rx="14"/><text class="aa" x="143" y="66" text-anchor="middle" font-size="30" fill="currentColor">Aa</text></g>
+<g class="cardg" style="animation-delay:1s"><rect class="cardr" x="334" y="92" width="48" height="200" rx="24"/><circle class="sp" cx="358" cy="122" r="13" fill="#7a14d9" style="animation-delay:0.0s"/><circle class="sp" cx="358" cy="158" r="13" fill="#b36bff" style="animation-delay:0.3s"/><circle class="sp" cx="358" cy="194" r="13" fill="#ff7ad9" style="animation-delay:0.6s"/><circle class="sp" cx="358" cy="230" r="13" fill="#3d0a7a" style="animation-delay:0.8999999999999999s"/><circle class="sp" cx="358" cy="266" r="13" fill="#e9d9ff" style="animation-delay:1.2s"/></g>
+<g class="cardg" style="animation-delay:2s"><rect class="cardr" x="214" y="314" width="132" height="64" rx="14"/><rect class="lb" x="228" y="326" width="100" height="6" rx="3" fill="#7a14d9"/><rect class="lb" x="228" y="340" width="78" height="6" rx="3" fill="#b36bff" style="animation-delay:.3s"/><rect class="lb" x="228" y="354" width="56" height="6" rx="3" fill="currentColor" fill-opacity=".4" style="animation-delay:.6s"/></g>
+<path class="bz" pathLength="1" d="M24 372C70 318 120 398 180 340" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><g class="pt" fill="var(--white)" stroke="currentColor" stroke-width="2"><rect x="18" y="366" width="10" height="10"/><rect x="175" y="335" width="10" height="10"/></g></svg></div></div>
+<div>
+<h2>Creative<em>Design...</em></h2>
+<p>At Q, creative design is the foundation of building impactful brands. We don’t design for aesthetics alone — we craft strategic visual experiences that communicate clearly, leave lasting impressions, and strengthen market positioning.</p>
+<p>We begin with a deep understanding of the client’s vision and target audience, transforming ideas into innovative visual concepts aligned with growth objectives. Every design element — from color and typography to composition — is carefully selected to express brand personality and create distinction.</p>
+<p>Our Creative Design services include:</p>
+<ul>
+<li>Full Visual Identity Development</li>
+<li>Logo Creation &amp; Brand Guidelines</li>
+<li>Marketing &amp; Advertising Materials</li>
+<li>UI/UX Design</li>
+<li>Digital &amp; Social Media Visual Content</li>
+<li>Corporate Profiles &amp; Presentation Design</li>
+</ul>
+<p>We believe creativity is not accidental; it is a strategic and evolving process driven by research, insight, and continuous innovation.</p>
+<p>Our goal is to deliver designs that go beyond expectations and create real competitive advantage.</p>
+</div>
+</div>
+</section>
+
+<section class="web">
+<div class="wrap">
+<h2>Web Design<em>+ Development</em></h2>
+<p>At Q, we design and develop strategic websites that reflect brand identity and support business growth. We begin with in-depth analysis of the business and target audience, then craft intuitive user experiences that ensure clarity and seamless navigation.</p>
+<p>Using modern technologies, we build fast, secure, and fully responsive platforms with a strong focus on performance and conversion optimization. Every website we create is engineered to support marketing efforts, strengthen credibility, and deliver measurable results.</p>
+<p>Our services include professional UI design, custom development, system integration, speed optimization, and SEO-ready architecture.</p>
+</div>
+<div class="fx fx2 fx-web"><div class="bw"><div class="bar"><i></i><i></i><i></i><span>yourbrand.com</span></div><div class="pg"><div class="nv"><b></b><u></u><u></u><u></u></div><div class="hr"><div class="tx"><s></s><s></s><s></s><em></em></div><div class="im"></div></div><div class="cd"><div></div><div></div><div></div></div></div><svg class="cur" viewBox="0 0 24 24"><path d="M4 2l16 9-7 2-3 7z" fill="#fff" stroke="#111"/></svg></div>
+<div class="code"><p><i style="--w:70%"></i></p><p><i style="--w:46%"></i></p><p><i style="--w:82%"></i></p><p><i style="--w:58%"></i></p></div><div class="ph"><div></div><div></div></div></div>
+</section>
+
+<section class="mobile">
+<div class="wrap blk">
+<div class="m"><div class="fx fx3"><i class="fc c1"><b></b>iOS</i><i class="fc c2"><b></b>Android</i><i class="fc c3"><b></b><s></s></i><i class="fc c4"><b></b><s></s></i>
+<div class="pn"><div class="sc"><div class="top"><span></span><span></span></div><svg class="rg" viewBox="0 0 80 80"><circle cx="40" cy="40" r="30" fill="none" stroke="#ffffff22" stroke-width="7"/><circle class="arc" cx="40" cy="40" r="30" fill="none" stroke="#b36bff" stroke-width="7" stroke-linecap="round" transform="rotate(-90 40 40)"/></svg><svg class="ln" viewBox="0 0 160 60"><path pathLength="1" d="M0 48C20 40 30 14 55 24S95 52 115 28 145 6 160 10" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></svg><div class="li"><b></b><i></i></div><div class="li"><b></b><i></i></div><div class="li"><b></b><i></i></div></div></div></div></div>
+<div>
+<h2>Mobile<em>Apps...</em></h2>
+<p>At Q, we develop intelligent, high-performance mobile applications designed to support business growth and enhance customer experience. We transform ideas into practical digital solutions for both iOS and Android, with a strong focus on usability and technical reliability.</p>
+<p>We start by understanding project requirements, then design intuitive user experiences and engaging interfaces aligned with brand identity. Our scalable architecture ensures seamless integration with existing systems.</p>
+<p>Our services include custom app development, system and database integration, performance optimization, and ongoing updates and support to ensure smooth and reliable operation.</p>
+</div>
+</div>
+</section>
+
+<section class="digital">
+<div class="wrap blk rev">
+<div class="m"><div class="fx fx4"><svg viewBox="0 0 400 320" role="img" aria-label="Growth chart animation"><defs><linearGradient id="gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c58bff"/><stop offset="1" stop-color="#4a0fa8" stop-opacity=".35"/></linearGradient></defs><g stroke="#ffffff1c"><line x1="20" y1="280" x2="380" y2="280"/><line x1="20" y1="215" x2="380" y2="215"/><line x1="20" y1="150" x2="380" y2="150"/><line x1="20" y1="85" x2="380" y2="85"/></g><rect class="br" x="40" y="220" width="36" height="60" rx="6" fill="url(#gl)" style="animation-delay:0.0s"/><rect class="br" x="98" y="185" width="36" height="95" rx="6" fill="url(#gl)" style="animation-delay:0.25s"/><rect class="br" x="156" y="200" width="36" height="80" rx="6" fill="url(#gl)" style="animation-delay:0.5s"/><rect class="br" x="214" y="140" width="36" height="140" rx="6" fill="url(#gl)" style="animation-delay:0.75s"/><rect class="br" x="272" y="105" width="36" height="175" rx="6" fill="url(#gl)" style="animation-delay:1.0s"/><rect class="br" x="330" y="65" width="36" height="215" rx="6" fill="url(#gl)" style="animation-delay:1.25s"/>
+<path class="ln4" pathLength="1" d="M58 218L116 183L174 198L232 138L290 103L348 63" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path id="mp" d="M58 218L116 183L174 198L232 138L290 103L348 63" fill="none"/><circle r="7" fill="#fff"><animateMotion dur="5s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;.8;1" calcMode="linear"><mpath href="#mp"/></animateMotion></circle><circle class="pu" cx="348" cy="63" r="8" fill="none" stroke="#b36bff" stroke-width="2"/></svg>
+<i class="fc c1">SEO</i><i class="fc c2">Ads</i><i class="fc c3">Social</i><i class="fc c4">Content</i><i class="fc c5">ROI</i></div></div>
+<div>
+<h2>Digital<em>Marketing...</em></h2>
+<p>At Q, we deliver strategic digital marketing solutions focused on achieving real, measurable growth. Rather than random campaigns, we build data-driven strategies based on market insights and audience behavior to reach the right people at the right time.</p>
+<p>Our goal is to increase brand awareness, generate qualified leads, and boost conversion rates through paid advertising management, SEO, content creation, and social media strategy.</p>
+<p>Every decision is guided by analytics, with detailed performance reporting to ensure continuous optimization and maximum return on investment.</p>
+</div>
+</div>
+</section>
+
+<section class="contact" id="contact">
+<svg viewBox="0 0 100 100" role="img" aria-label="Q"><use href="#q"/></svg>
+<h2>Let’s Build What’s Next ...</h2>
+<p>Saudi Arabia, Riyadh, Al-Shamisi</p>
+<p><a href="tel:+966500051679">+966 50 005 1679</a> &nbsp;|&nbsp; <a href="tel:+966547161774">+966 54 716 1774</a></p>
+<a class="btn" href="#signup" data-su>Sign up</a><a class="btn ghost" href="tel:+966500051679">Call us</a>
+</section>
+<footer>© 2026 Q — Growth Engine ...</footer>
+<script>
+(function(){
+var bar=document.createElement('div');bar.className='bar';document.body.appendChild(bar);
+var nav=document.querySelector('nav'),de=document.documentElement;
+[].slice.call(document.querySelectorAll('.about img,.vm img,.svc img,.blk img')).forEach(function(i){var w=document.createElement('div');w.className='imgw';i.parentNode.insertBefore(w,i);w.appendChild(i)});
+var els=[].slice.call(document.querySelectorAll('.imgw,.about .wrap>div>*,.vm .t>*,.svc>h2,.blk>div:not(.m)>*,.web .wrap>*,.contact>*'));
+var calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+els.forEach(function(e){if(!e.classList.contains('imgw'))e.classList.add('rv');e.style.setProperty('--i',[].indexOf.call(e.parentNode.children,e)%6)});
+if(calm||!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')})}
+else{var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.12,rootMargin:'0px 0px -6% 0px'});els.forEach(function(e){io.observe(e)})}
+var imgs=[].slice.call(document.querySelectorAll('.about img,.vm img,.svc img,.blk img'));
+function on(){var y=scrollY,h=innerHeight;bar.style.transform='scaleX('+(y/Math.max(1,de.scrollHeight-h))+')';nav.classList.toggle('scrolled',y>40);
+if(!calm)imgs.forEach(function(i){var b=i.getBoundingClientRect();if(b.bottom<-100||b.top>h+100)return;i.style.setProperty('--py',((b.top+b.height/2-h/2)/h*-30)+'px')})}
+addEventListener('scroll',on,{passive:true});on();
+})();
+</script>
+<dialog class="su" id="su" aria-labelledby="su-t">
+<button class="x" type="button" aria-label="Close">×</button>
+<div class="hd"><h3 id="su-t"><b>Sign</b> Up</h3><p>Tell us about your business and we’ll get back to you shortly.</p></div>
+<form autocomplete="on">
+<label>FULL NAME *<input name="name" required autocomplete="name"></label>
+<label>EMAIL *<input name="email" type="email" required autocomplete="email"></label>
+<label>PHONE *<input name="phone" type="tel" required autocomplete="tel"></label>
+<label>COMPANY<input name="company" autocomplete="organization"></label>
+<label class="full">SERVICE YOU NEED<select name="service"><option>Creative Design</option><option>Web Design + Development</option><option>Mobile Apps</option><option>Digital Marketing</option><option>Not sure yet</option></select></label>
+<label class="full">MESSAGE<textarea name="msg"></textarea></label>
+<button class="go" type="submit">SEND REQUEST</button>
+</form>
+<div class="ok"><h3><b>Thank</b> you!</h3><p>Your details are ready. We’re opening WhatsApp so you can send them straight to our team.</p><a class="wa" target="_blank" rel="noopener" href="#">OPEN WHATSAPP</a></div>
+</dialog>
+<script>
+(function(){var d=document.getElementById('su'),f=d.querySelector('form');
+document.querySelectorAll('[data-su]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();d.classList.remove('done');if(d.showModal)d.showModal();else d.setAttribute('open','')})});
+d.querySelector('.x').addEventListener('click',function(){d.close()});
+d.addEventListener('click',function(e){if(e.target===d)d.close()});
+f.addEventListener('submit',function(e){e.preventDefault();var v=function(n){return(f.elements[n].value||'').trim()};
+var t='New sign-up request — Q Growth Engine\nName: '+v('name')+'\nEmail: '+v('email')+'\nPhone: '+v('phone')+(v('company')?'\nCompany: '+v('company'):'')+'\nService: '+v('service')+(v('msg')?'\nMessage: '+v('msg'):'');
+var u='https://wa.me/966500051679?text='+encodeURIComponent(t);
+d.querySelector('.wa').href=u;d.classList.add('done');try{window.open(u,'_blank','noopener')}catch(x){}f.reset()});
+})();
+</script>
+<script>
+(function(){
+var D=[['Company Profile 2026','الملف التعريفي 2026'],['HOME','الرئيسية'],['ABOUT US','من نحن'],['SERVICES','خدماتنا'],['CONTACT','تواصل معنا'],['SIGN UP','سجّل الآن'],
+['Who We Are','من نحن'],['Q is a technology…','Q شركة متخصصة في حلول التقنية والتسويق، تُمكّن الشركات من تسريع التحول الرقمي وبناء حضور قوي للعلامة التجارية وتحقيق نمو مستدام عبر استراتيجيات مبتكرة قائمة على البيانات.'],
+['We believe success…','نؤمن بأن النجاح لا يقتصر على الأدوات، بل يقوم على الفهم العميق والاستراتيجية وتقديم تجارب ذات قيمة حقيقية للعملاء.'],
+['Our Vision','رؤيتنا'],['To become the leading…','أن نكون الشريك الرائد في التقنية والتسويق للشركات الطموحة، ونقود التحول الرقمي المهني والمستدام في المنطقة.'],
+['Our Mission','رسالتنا'],['To empower our clients…','تمكين عملائنا بحلول تقنية متقدمة واستراتيجيات تسويق فعّالة قائمة على الابتكار والتحليلات.'],
+['Our',''],['Services','خدماتنا'],['Creative','التصميم'],['Design...','الإبداعي...'],
+['At Q, creative design…','في Q يُعدّ التصميم الإبداعي أساس بناء العلامات التجارية المؤثرة. لا نصمّم من أجل الجمال وحده، بل نبتكر تجارب بصرية استراتيجية تتواصل بوضوح وتترك انطباعاً دائماً وتعزز المكانة في السوق.'],
+['We begin with a deep…','نبدأ بفهم عميق لرؤية العميل وجمهوره المستهدف، ونحوّل الأفكار إلى مفاهيم بصرية مبتكرة تتوافق مع أهداف النمو. يُختار كل عنصر في التصميم بعناية، من اللون والخط إلى التكوين، ليعبّر عن شخصية العلامة ويمنحها تميزها.'],
+['Our Creative Design services include:','تشمل خدمات التصميم الإبداعي لدينا:'],
+['Full Visual Identity…','تطوير الهوية البصرية الكاملة'],['Logo Creation…','تصميم الشعارات ودلائل العلامة التجارية'],['Marketing & Advertising…','المواد التسويقية والإعلانية'],['UI/UX Design','تصميم تجربة المستخدم وواجهته (UI/UX)'],['Digital & Social…','المحتوى البصري للمنصات الرقمية ووسائل التواصل الاجتماعي'],['Corporate Profiles…','الملفات التعريفية للشركات وتصميم العروض التقديمية'],
+['We believe creativity…','نؤمن بأن الإبداع ليس صدفة، بل عملية استراتيجية متطورة تقوم على البحث والفهم والابتكار المستمر.'],
+['Our goal is to deliver designs…','هدفنا تقديم تصاميم تتجاوز التوقعات وتصنع ميزة تنافسية حقيقية.'],
+['Web Design','تصميم'],['+ Development','وتطوير المواقع'],
+['At Q, we design and develop…','في Q نصمّم ونطوّر مواقع إلكترونية استراتيجية تعكس هوية العلامة وتدعم نمو الأعمال. نبدأ بتحليل معمّق للنشاط والجمهور المستهدف، ثم نصمّم تجارب استخدام سهلة تضمن الوضوح وسلاسة التنقل.'],
+['Using modern technologies…','باستخدام تقنيات حديثة نبني منصات سريعة وآمنة ومتجاوبة بالكامل مع التركيز على الأداء وتحسين التحويل. يُهندَس كل موقع لدينا لدعم الجهود التسويقية وتعزيز المصداقية وتحقيق نتائج قابلة للقياس.'],
+['Our services include professional…','تشمل خدماتنا تصميم واجهات المستخدم الاحترافية، والتطوير المخصص، وتكامل الأنظمة، وتحسين السرعة، وبنية جاهزة لمحركات البحث (SEO).'],
+['Mobile','تطبيقات'],['Apps...','الجوال...'],
+['At Q, we develop intelligent…','في Q نطوّر تطبيقات جوال ذكية عالية الأداء لدعم نمو الأعمال وتحسين تجربة العملاء. نحوّل الأفكار إلى حلول رقمية عملية لنظامي iOS وAndroid مع تركيز كبير على سهولة الاستخدام والموثوقية التقنية.'],
+['We start by understanding…','نبدأ بفهم متطلبات المشروع، ثم نصمّم تجارب مستخدم سلسة وواجهات جذابة متوافقة مع هوية العلامة. وتضمن بنيتنا القابلة للتوسع تكاملاً سلساً مع الأنظمة القائمة.'],
+['Our services include custom app…','تشمل خدماتنا تطوير التطبيقات المخصصة، وتكامل الأنظمة وقواعد البيانات، وتحسين الأداء، والتحديثات والدعم المستمر لضمان تشغيل سلس وموثوق.'],
+['Digital','التسويق'],['Marketing...','الرقمي...'],
+['At Q, we deliver strategic…','في Q نقدّم حلول تسويق رقمي استراتيجية تركّز على تحقيق نمو حقيقي وقابل للقياس. فبدلاً من الحملات العشوائية، نبني استراتيجيات قائمة على البيانات ورؤى السوق وسلوك الجمهور للوصول إلى الأشخاص المناسبين في الوقت المناسب.'],
+['Our goal is to increase…','هدفنا زيادة الوعي بالعلامة التجارية، وتوليد عملاء محتملين مؤهلين، ورفع معدلات التحويل من خلال إدارة الإعلانات المدفوعة وتحسين محركات البحث (SEO) وصناعة المحتوى واستراتيجية وسائل التواصل الاجتماعي.'],
+['Every decision is guided…','يستند كل قرار إلى التحليلات، مع تقارير أداء مفصلة تضمن التحسين المستمر وأعلى عائد على الاستثمار.'],
+['Let’s Build What’s Next ...','لنبنِ معاً ما هو قادم ...'],['Saudi Arabia, Riyadh…','المملكة العربية السعودية، الرياض، الشميسي'],['Sign up','سجّل الآن'],['Call us','اتصل بنا'],
+['Sign','سجّل'],['Up','الآن'],['Tell us about…','أخبرنا عن نشاطك التجاري وسنعاود التواصل معك قريباً.'],
+['FULL NAME *','الاسم الكامل *'],['EMAIL *','البريد الإلكتروني *'],['PHONE *','رقم الجوال *'],['COMPANY','الشركة'],['SERVICE YOU NEED','الخدمة المطلوبة'],['MESSAGE','الرسالة'],
+['Creative Design','التصميم الإبداعي'],['Web Design + Development','تصميم وتطوير المواقع'],['Mobile Apps','تطبيقات الجوال'],['Digital Marketing','التسويق الرقمي'],['Not sure yet','لست متأكداً بعد'],
+['Ads','إعلانات'],['Social','سوشيال'],['Content','محتوى'],['ROI','العائد'],['Insight','الرؤية'],['Strategy','الاستراتيجية'],['Experience','التجربة'],['SEND REQUEST','إرسال الطلب'],['Thank','شكراً'],['you!','لك!'],['Your details are ready…','بياناتك جاهزة. سنفتح واتساب لتُرسلها مباشرة إلى فريقنا.'],['OPEN WHATSAPP','افتح واتساب']];
+var ex={},px=[];D.forEach(function(p){var k=p[0];if(k.slice(-1)==='…')px.push([k.slice(0,-1),p[1]]);else ex[k]=p[1]});
+function tr(k){if(Object.prototype.hasOwnProperty.call(ex,k))return ex[k];for(var i=0;i<px.length;i++)if(k.indexOf(px[i][0])===0)return px[i][1];return null}
+var nodes=[],w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n;
+while((n=w.nextNode())){var p=n.parentNode;if(!n.nodeValue.trim()||/^(SCRIPT|STYLE)$/.test(p.nodeName)||p.closest('.lang'))continue;n._en=n.nodeValue;nodes.push(n)}
+var btn=document.querySelector('.lang');
+function set(l){var ar=l==='ar',h=document.documentElement;h.lang=l;h.dir=ar?'rtl':'ltr';
+nodes.forEach(function(n){var k=n._en.trim(),t=ar?tr(k):null;n.nodeValue=t===null?n._en:n._en.replace(k,function(){return t})});
+btn.textContent=ar?'EN':'العربية';
+try{localStorage.setItem('lang',l)}catch(e){}}
+btn.addEventListener('click',function(){set(document.documentElement.lang==='ar'?'en':'ar')});
+var s='en';try{s=localStorage.getItem('lang')||'en'}catch(e){}
+if(s==='ar')set('ar');
+})();
+</script>
+<script>
+(function(){var fx=[].slice.call(document.querySelectorAll('.fx'));if(!('IntersectionObserver' in window)){fx.forEach(function(e){e.classList.add('in')});return}
+var o=new IntersectionObserver(function(es){es.forEach(function(x){x.target.classList.toggle('in',x.isIntersecting)})},{threshold:.1});fx.forEach(function(e){o.observe(e)})})();
+</script>
+</body>
+</html>
